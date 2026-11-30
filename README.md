@@ -74,6 +74,10 @@ cp terraform.tfvars.example terraform.tfvars   # fill in endpoint, token, SSH ke
 make init
 make plan       # steady state: the template only; "No changes" once applied
 make apply
+
+# without a terminal (CI, an agent session): review a saved plan, apply that file
+make plan-out
+make apply-plan
 ```
 
 The lifecycle smoke test is opt-in (`create_test_vm`, default `false`):
